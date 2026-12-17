@@ -1,6 +1,5 @@
 package com.example.pizzeriahead.model;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.Set;
@@ -16,7 +15,6 @@ public class Pizzaiolo {
     private Integer eta;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "pizzaiolo", cascade = CascadeType.ALL)
-    @JsonManagedReference
     private Set<Pizza> pizze;
 
     //Costruttore

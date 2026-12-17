@@ -1,7 +1,6 @@
 package com.example.pizzeriahead.model;
 
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -17,7 +16,6 @@ public class Pizza {
 
     @ManyToOne
     @JoinColumn(name = "pizzaiolo_id")
-    @JsonBackReference
     private Pizzaiolo pizzaiolo;
 
     //Costruttore

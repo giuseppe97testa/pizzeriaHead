@@ -1,6 +1,7 @@
 package com.example.pizzeriahead.controller;
 
-import com.example.pizzeriahead.model.Pizza;
+import com.example.pizzeriahead.dto.PizzaDTO;
+import com.example.pizzeriahead.dto.PizzaRequestDTO;
 import com.example.pizzeriahead.service.PizzaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,23 +16,20 @@ public class PizzaController {
     private PizzaService pizzaService;
 
     @GetMapping
-    public Iterable<Pizza> getallPizze() {
+    public Iterable<PizzaDTO> getallPizze() {
         return pizzaService.getAllPizze();
     }
 
     @PostMapping
-    public Pizza createPizzaOrder(@RequestBody Pizza pizza) {
+    public PizzaDTO createPizzaOrder(@RequestBody PizzaRequestDTO pizza) {
         return pizzaService.savePizza(pizza);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Pizza> updatePizza(@PathVariable Long id, @RequestBody Pizza pizzaInfo) {
-        Pizza updatedPizza = pizzaService.updatePizza(id, pizzaInfo);
-        if (updatedPizza != null) {
-            return ResponseEntity.ok(updatedPizza);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<PizzaDTO> updatePizza(@PathVariable Long id, @RequestBody PizzaRequestDTO pizzaInfo) {
+        return pizzaService.updatePizza(id, pizzaInfo)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")

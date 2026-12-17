@@ -1,7 +1,8 @@
 package com.example.pizzeriahead.controller;
 
 
-import com.example.pizzeriahead.model.Pizzaiolo;
+import com.example.pizzeriahead.dto.PizzaioloDTO;
+import com.example.pizzeriahead.dto.PizzaioloRequestDTO;
 import com.example.pizzeriahead.service.PizzaioloService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,12 +16,12 @@ public class PizzaioloController {
     private PizzaioloService pizzaioloService;
 
     @GetMapping
-    public Iterable<Pizzaiolo> getAllPizzaioli() {
+    public Iterable<PizzaioloDTO> getAllPizzaioli() {
         return pizzaioloService.getAllPizzaiolo();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Pizzaiolo> getPizzaioloById(@PathVariable Long id) {
+    public ResponseEntity<PizzaioloDTO> getPizzaioloById(@PathVariable Long id) {
         return pizzaioloService.getPizzaiolobyId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -33,17 +34,16 @@ public class PizzaioloController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Pizzaiolo> updatePizzaiolo(@PathVariable Long id, @RequestBody Pizzaiolo pizzaioloDetails) {
-        Pizzaiolo updatedPizzaiolo = pizzaioloService.updatePizzaiolo(id, pizzaioloDetails);
-        if (updatedPizzaiolo != null) {
-            return ResponseEntity.ok(updatedPizzaiolo);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<PizzaioloDTO> updatePizzaiolo(
+            @PathVariable Long id, @RequestBody PizzaioloRequestDTO pizzaioloDetails
+    ) {
+        return pizzaioloService.updatePizzaiolo(id, pizzaioloDetails)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public Pizzaiolo createPizzaiolo(@RequestBody Pizzaiolo pizzaiolo) {
+    public PizzaioloDTO createPizzaiolo(@RequestBody PizzaioloRequestDTO pizzaiolo) {
         return pizzaioloService.savePizzaiolo(pizzaiolo);
     }
 
